@@ -73,14 +73,14 @@ Utdata skrives til `generations/<chain>/<knowledge-base>/<model>/`:
 npm run dev analyze <type>
 ```
 
-| Type                   | Beskrivelse                                            |
-| ---------------------- | ------------------------------------------------------ |
-| `static`               | AST-validitet, forbudte konstruksjoner, parameterantal |
-| `theme`                | Temaanalyse                                            |
-| `difficulty`           | Vanskelighetsrangering og progresjonvalidering         |
-| `solution-validity`    | Kjører løsningsforslag og sjekker for feil             |
-| `function-progression` | Funksjonsprogresjon                                    |
-| `generation-info`      | Tokenbruk, genereringstid, kritikkløkkestatistikk      |
+| Type                   | Beskrivelse                                             |
+| ---------------------- | ------------------------------------------------------- |
+| `static`               | AST-validitet, forbudte konstruksjoner, parameterantall |
+| `theme`                | Temaanalyse                                             |
+| `difficulty`           | Vanskelighetsrangering og progresjonvalidering          |
+| `solution-validity`    | Kjører løsningsforslag og sjekker for feil              |
+| `function-progression` | Funksjonsprogresjon                                     |
+| `generation-info`      | Tokenbruk, genereringstid, kritikkløkkestatistikk       |
 
 CLIen vil be deg velge hvilke chain/knowledge-base/model-kombinasjoner som skal analyseres. Resultater lagres i `analysis-results/`.
 
@@ -119,4 +119,4 @@ Flere modeller kan legges til ved å legge dem til som gyldige paramtere i CLIen
 
 - **`naive`** — Enkelt LLM-kall med strukturert utdata. Raskt, ingen henting.
 - **`single-agent`** — LLM-agent som kan kalle et `search_exam_sources`-verktøy for å hente kontekst fra Qdrant før generering.
-- **`multi-agent`** — Full agentisk pipeline: en generator-agent lager et utkast, en kritiker-agent vurderer det, og løkken gjentas til kvalitetskrav er oppfylt. Grundig, men treig.
+- **`multi-agent`** — Full agentisk pipeline: scenario-agent finner et scenario, generator-agent lager et utkast, kritiker-agent vurderer det. Løkken gjentas til kvalitetskrav er oppfylt, eller etter 5 iterasjoner. Grundig, men treig.
